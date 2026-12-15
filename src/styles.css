@@ -1,0 +1,300 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: 'Funnel Display', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Funnel Sans', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+  --font-hand: 'Playwrite FR Moderne', 'Aref Ruqaa', cursive;
+}
+
+/* A school notebook: blue-white paper, pale blue rules, violet-blue ink, one red margin. */
+:root {
+  --canvas: #f6f8fd;
+  --surface: #ffffff;
+  --ink: #161b3d;
+  --muted: #565d85;
+  --line: #dbe1f2;
+  --rule: #b9caf3;
+  --brand: #2433a6;
+  --brand-deep: #1b2785;
+  --brand-ink: #ffffff;
+  --soft: #e9edfb;
+  --margin: #d42c45;
+  --ok: #14724a;
+  --warn: #8a5200;
+  --sea: #0b6b76;
+  --sky: #2433a6;
+  --series-1: #2f45d8;
+  --series-2: #12a594;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #0e1124;
+  --surface: #161a33;
+  --ink: #eceffb;
+  --muted: #a0a7cd;
+  --line: #2a3054;
+  --rule: #354076;
+  --brand: #a3b0ff;
+  --brand-deep: #bcc6ff;
+  --brand-ink: #10143a;
+  --soft: #212748;
+  --margin: #ff7285;
+  --ok: #63d3a0;
+  --warn: #f0b35a;
+  --sea: #63cbd6;
+  --sky: #161d57;
+  --series-1: #7385ff;
+  --series-2: #14a594;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-rule: var(--rule);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-ink: var(--brand-ink);
+  --color-soft: var(--soft);
+  --color-margin: var(--margin);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-sea: var(--sea);
+  --color-sky: var(--sky);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  [dir='rtl'] :is(h1, h2, h3) {
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  .on-sky :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  ::selection {
+    background: var(--brand);
+    color: var(--brand-ink);
+  }
+
+  html[data-motion='off'] {
+    scroll-behavior: auto;
+  }
+
+  html[data-motion='off'] *,
+  html[data-motion='off'] *::before,
+  html[data-motion='off'] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .shell {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hand {
+    font-family: var(--font-hand);
+    font-weight: 300;
+  }
+
+  [dir='rtl'] .hand {
+    font-family: 'Aref Ruqaa', var(--font-hand);
+    font-size: 1.25em;
+    font-weight: 400;
+  }
+
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--surface);
+  }
+
+  .control {
+    width: 100%;
+    height: 2.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    padding-inline: 0.75rem;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+
+  .control::placeholder {
+    color: var(--muted);
+  }
+
+  .control[aria-invalid='true'] {
+    border-color: var(--margin);
+  }
+
+  @media (min-width: 768px) {
+    .control {
+      height: 2.5rem;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+/* ───────────── Landing ───────────── */
+
+.desk-dots {
+  background-color: var(--canvas);
+  background-image: radial-gradient(var(--rule) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+/* Grows once; Recharts' own animation replays on every resize. */
+.grow-bars .recharts-bar-rectangle {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: grow-bar 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes grow-bar {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.dash-march {
+  stroke-dasharray: 5 5;
+  animation: march 0.9s linear infinite;
+}
+
+.ruled {
+  --row: 4.25rem;
+  background-color: var(--surface);
+  background-image: linear-gradient(to bottom, transparent calc(var(--row) - 1px), var(--rule) calc(var(--row) - 1px));
+  background-size: 100% var(--row);
+}
+
+.marquee-track {
+  animation: slide 46s linear infinite;
+}
+
+[dir='rtl'] .marquee-track {
+  animation-direction: reverse;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.stamp {
+  animation: stamp 0.38s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0s) both;
+}
+
+/* The main title never starts transparent, so it counts as painted at once. */
+h1.rise {
+  animation-name: slide-up;
+}
+
+html[data-motion='off'] :is(.marquee-track, .dash-march) {
+  animation: none;
+}
+
+@keyframes march {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-4deg) scale(2.2);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-9deg) scale(1);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}

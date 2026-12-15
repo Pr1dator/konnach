@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Konnach — Le carnet de commandes des grossistes tunisiens</title>
+    <meta
+      name="description"
+      content="Konnach remplace le cahier du comptoir : commandes, livraisons, paiements et impayés au même endroit, en français et en arabe."
+    />
+    <meta name="author" content="Mohamed Aziz Masri" />
+    <meta name="theme-color" content="#2433a6" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://konnach.vercel.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Konnach" />
+    <meta property="og:locale" content="fr_TN" />
+    <meta property="og:locale:alternate" content="ar_TN" />
+    <meta property="og:title" content="Konnach — Le carnet de commandes des grossistes tunisiens" />
+    <meta
+      property="og:description"
+      content="Commandes, livraisons, paiements et impayés au même endroit, en français et en arabe."
+    />
+    <meta property="og:url" content="https://konnach.vercel.app/" />
+    <meta property="og:image" content="https://konnach.vercel.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Loaded without holding back the first paint. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&family=Funnel+Display:wght@500;600&family=Funnel+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Playwrite+FR+Moderne:wght@300&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&family=Funnel+Display:wght@500;600&family=Funnel+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Playwrite+FR+Moderne:wght@300&display=swap" /></noscript>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Konnach",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "inLanguage": ["fr", "ar"],
+        "description": "Carnet de commandes en ligne pour grossistes : clients, commandes, paiements."
+      }
+    </script>
+  </head>
+  <body>
+    <script>
+      // Set language, theme and motion before paint, so nothing flashes.
+      ;(function () {
+        var root = document.documentElement
+        try {
+          if (localStorage.getItem('konnach.lang') === 'ar') {
+            root.lang = 'ar'
+            root.dir = 'rtl'
+          }
+          var theme = localStorage.getItem('konnach.theme')
+          var dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+          root.classList.toggle('dark', dark)
+          var saved = localStorage.getItem('konnach.motion')
+          var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+          root.dataset.motion = (saved ? saved === 'on' : !reduce) ? 'on' : 'off'
+        } catch (error) {
+          root.dataset.motion = 'on'
+        }
+      })()
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

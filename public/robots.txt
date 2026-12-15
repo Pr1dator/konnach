@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /app
+Disallow: /api
+
+Sitemap: https://konnach.vercel.app/sitemap.xml
