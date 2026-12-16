@@ -4,7 +4,7 @@ An order notebook for Tunisian wholesalers: clients, orders, part payments and w
 
 Demo portfolio project by **Mohamed Aziz Masri**. Konnach is a fictional product; every client, phone number and amount is made up.
 
-**Live demo:** _add the Vercel URL here_
+**Live demo:** https://konnach.vercel.app
 
 ## Demo accounts
 
