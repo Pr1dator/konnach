@@ -4,7 +4,7 @@ An order notebook for Tunisian wholesalers: clients, orders, part payments and w
 
 Demo portfolio project by **Mohamed Aziz Masri**. Konnach is a fictional product; every client, phone number and amount is made up.
 
-**Live demo:** https://konnach.vercel.app
+**Live demo:** https://konnach-tn.vercel.app
 
 ## Demo accounts
 
@@ -76,7 +76,7 @@ No configuration needed. The first start downloads MongoDB once (several hundred
 1. In MongoDB Atlas, create a free cluster and a database user. Under Network Access, allow `0.0.0.0/0`: Vercel has no fixed address, so use a long random database password.
 2. Import the repository in Vercel (preset: Vite) and add `MONGODB_URI`, `JWT_SECRET` and `DEMO_MODE=true`.
 3. Fill the database once from your computer: put the same `MONGODB_URI` in `.env`, then `npm run seed`.
-4. If the address is not `konnach.vercel.app`, replace it in `index.html`, `src/lib/seo.ts`, `public/robots.txt` and `public/sitemap.xml`.
+4. If the address is not `konnach-tn.vercel.app`, replace it in `index.html`, `src/lib/seo.ts`, `public/robots.txt` and `public/sitemap.xml`.
 
 `vercel.json` sends `/api/*` to the single function in `api/index.ts` and every other path to the React app.
 
